@@ -1,7 +1,7 @@
 # pangeo-fish-docker
 
 Docker image = [`pangeo/pangeo-notebook`](https://github.com/pangeo-data/pangeo-docker-images)
-+ a dedicated conda environment `pangeo-fish` (Python 3.11) with
++ a dedicated conda environment `pangeo-fish` (Python 3.12) with
 [pangeo-fish](https://github.com/pangeo-fish/pangeo-fish) installed, exposed in
 JupyterLab as the kernel **"Python (pangeo-fish)"**.
 
@@ -32,7 +32,7 @@ See [`Dockerfile`](Dockerfile). It does the equivalent of
 
 ```bash
 git clone https://github.com/pangeo-fish/pangeo-fish.git /srv/pangeo-fish
-conda create -n pangeo-fish python=3.11 pip git eccodes ipykernel ipywidgets "pyfes>=2026.10"
+conda create -n pangeo-fish python=3.12 pip git eccodes ipykernel ipywidgets "pyfes>=2026.10"
 conda activate pangeo-fish
 pip install /srv/pangeo-fish        # torch, if needed, from the CPU-only index
 python -m ipykernel install --prefix /srv/conda/envs/notebook \
