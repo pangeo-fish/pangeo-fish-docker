@@ -13,7 +13,7 @@ FROM pangeo/pangeo-notebook:${PANGEO_NOTEBOOK_TAG}
 ARG PANGEO_NOTEBOOK_TAG
 ARG PANGEO_FISH_REPO=https://github.com/pangeo-fish/pangeo-fish.git
 ARG PANGEO_FISH_REF=main
-ARG PYTHON_VERSION=3.11
+ARG PYTHON_VERSION=3.12
 # If pangeo-fish (or a dependency) pulls in torch, use the CPU-only wheels
 # (CUDA wheels add several GB)
 ARG TORCH_INDEX_URL=https://download.pytorch.org/whl/cpu
@@ -30,7 +30,7 @@ LABEL org.opencontainers.image.source="https://github.com/pangeo-fish/pangeo-fis
       org.opencontainers.image.licenses="GPL-3.0-only" \
       io.github.pangeo-fish.pangeo-notebook-tag="${PANGEO_NOTEBOOK_TAG}"
 
-# 1. Create the conda env (python 3.11). Binary libraries that are awkward to
+# 1. Create the conda env (python 3.12). Binary libraries that are awkward to
 #    get from PyPI (eccodes C library; pyfes, which PyPI only has as source)
 #    and git (for the git+https dependencies) come from conda-forge.
 #    ipywidgets is the kernel-side half of Jupyter widgets (the JupyterLab side
