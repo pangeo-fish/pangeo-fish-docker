@@ -49,11 +49,12 @@ RUN export PATH=${PANGEO_FISH_PREFIX}/bin:${PATH} \
     && git -C ${PANGEO_FISH_SRC} checkout ${PANGEO_FISH_REF} \
     && git -C ${PANGEO_FISH_SRC} log -1 --format='pangeo-fish commit: %H %s'
 
-# 3. pip install pangeo-fish (+ its dependencies) into the env
+# 3. Install pangeo-fish and the Bokeh dashboard backend in the kernel env.
 RUN export PATH=${PANGEO_FISH_PREFIX}/bin:${PATH} \
     && python -m pip install --no-cache-dir \
         --extra-index-url ${TORCH_INDEX_URL} \
         ${PANGEO_FISH_SRC} \
+        "distributed[dashboard]" \
     && python -c "import pangeo_fish; print('pangeo_fish imported from', pangeo_fish.__file__)"
 
 # 4. Register the kernel in the *notebook* env (where JupyterLab runs) instead
@@ -65,7 +66,12 @@ RUN ${PANGEO_FISH_PREFIX}/bin/python -m ipykernel install \
         --display-name "Python (pangeo-fish)" \
     && jupyter kernelspec list
 
-# 5. JupyterLab draws the cells that are outside the visible part of a
+# 5. Install the extensions where JupyterLab and Jupyter Server run.
+RUN ${NB_PYTHON_PREFIX}/bin/python -m pip install --no-cache-dir \
+        --only-binary=jupyter-gridlook jupyter-gridlook==1.9.0 \
+        dask-labextension jupyter-server-proxy
+
+# 6. JupyterLab draws the cells that are outside the visible part of a
 #    notebook lazily ("windowing"). With the mode "full", figures created while
 #    their cell is off screen (after "Run All") come out empty: hvplot/Bokeh
 #    shows only frames, map widgets show no map. "defer" attaches every cell
