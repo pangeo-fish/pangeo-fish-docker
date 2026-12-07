@@ -54,7 +54,7 @@ RUN export PATH=${PANGEO_FISH_PREFIX}/bin:${PATH} \
     && python -m pip install --no-cache-dir \
         --extra-index-url ${TORCH_INDEX_URL} \
         ${PANGEO_FISH_SRC} \
-        "distributed[dashboard]" \
+        "dask[diagnostics]" \
     && python -c "import pangeo_fish; print('pangeo_fish imported from', pangeo_fish.__file__)"
 
 # 4. Register the kernel in the *notebook* env (where JupyterLab runs) instead
