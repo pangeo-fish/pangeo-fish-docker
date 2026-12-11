@@ -43,6 +43,11 @@ The source lives in `/srv/pangeo-fish` (not `$HOME`) and the kernel is
 registered in the notebook environment (not `--user`), because on JupyterHub
 the home directory is a persistent volume mounted over the image's `$HOME`.
 
+Gridlook is available from the JupyterLab launcher. The Dask sidebar can connect
+to a dashboard started by a Dask cluster. For a dashboard running in the notebook
+container, use `<Jupyter server base URL>/proxy/<dashboard port>/status`
+(for example, `/proxy/8787/status` in local JupyterLab).
+
 ## When is the image rebuilt?
 
 [`.github/workflows/build.yml`](.github/workflows/build.yml) runs:
@@ -55,7 +60,9 @@ the home directory is a persistent volume mounted over the image's `$HOME`.
 | pull request | builds and tests, does not push |
 | manual (`workflow_dispatch`) | optional `force`, pangeo-notebook tag and pangeo-fish ref |
 
-Each build runs a smoke test (`import pangeo_fish`, `import pyfes`, kernel registered) before pushing.
+Before publishing, CI checks that the Pangeo-Fish kernel is registered, that
+Gridlook and the Dask extensions are enabled, and that the Dask Dashboard
+responds when started from the Pangeo-Fish kernel environment.
 
 `latest` tracks the current source `main` and is updated only by default-version
 builds. A delayed notification for an older commit cannot move it backwards.
